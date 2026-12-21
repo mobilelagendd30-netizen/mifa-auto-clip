@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIFA AUTO CLIP</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #09090f;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px 0;
+  border-bottom: 1px solid #343445;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+.tagline {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.card {
+  background: #171722;
+  border: 1px solid #343445;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 22px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  border-radius: 10px;
+  border: 1px solid #44445a;
+  background: #242434;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  background: linear-gradient(90deg,#7538ec,#a34cf3);
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+label {
+  color: #ccc;
+  display: block;
+  margin-top: 15px;
+}
+
+video {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 12px;
+  display: none;
+}
+
+.pro {
+  border: 1px solid #a855f7;
+  background: linear-gradient(145deg,#211536,#171722);
+}
+
+.pro h2 {
+  color: #c084fc;
+}
+
+.whatsapp {
+  background: #128c55;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  margin: 40px 0;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MIFA AUTO CLIP</div>
+  <div class="tagline">AI VIDEO CLIPPING PLATFORM</div>
+</header>
+
+<div class="card">
+  <h2>Upload Video</h2>
+  <p>Masukkan video milik sendiri atau yang sudah mendapat izin.</p>
+
+  <input type="file" id="videoFile"
+  accept="video/mp4,video/quicktime,video/webm">
+
+  <video id="preview" controls></video>
+  <p id="videoStatus">Belum ada video dipilih.</p>
+</div>
+
+<div class="card">
+  <h2>Pengaturan Klip</h2>
+
+  <label>Durasi klip</label>
+  <select id="duration">
+    <option value="15">15 Detik</option>
+    <option value="30">30 Detik</option>
+    <option value="45">45 Detik</option>
+    <option value="60" selected>60 Detik</option>
+  </select>
+
+  <label>Format video</label>
+  <select id="ratio">
+    <option value="9:16">Vertikal 9:16</option>
+    <option value="1:1">Kotak 1:1</option>
+    <option value="16:9">Landscape 16:9</option>
+  </select>
+
+  <button id="startClip" disabled>
+    MULAI AUTO CLIP
+  </button>
+
+  <p id="processStatus">
+    Pilih video untuk memulai.
+  </p>
+</div>
+
+<div class="card">
+  <h2>Masukkan Link YouTube</h2>
+  <input id="youtubeLink"
+  type="url" placeholder="Tempel link YouTube di sini">
+
+  <button onclick="checkYoutube()">
+    PERIKSA LINK
+  </button>
+  <p id="youtubeStatus"></p>
+</div>
+
+<div class="card pro">
+  <h2>✦ MIFA AUTO CLIP PRO</h2>
+  <p>Upgrade pengalaman clipping kamu.</p>
+  <ul>
+    <li>AI Smart Clip</li>
+    <li>AI Subtitle Generator</li>
+    <li>Export kualitas tinggi</li>
+    <li>Tanpa watermark</li>
+    <li>Prioritas pemrosesan</li>
+    <li>Kuota bulanan lebih besar</li>
+  </ul>
+  <button onclick="alert('Paket PRO segera tersedia!')">
+    LIHAT PAKET PRO
+  </button>
+</div>
+
+<div class="card">
+  <h2>Bantuan Admin</h2>
+  <p>Belum paham cara menggunakan MIFA AUTO CLIP?</p>
+  <button class="whatsapp"
+  onclick="window.open('https://wa.me/6285651080430?text=Halo%20Admin%20MIFA%20AUTO%20CLIP','_blank')">
+    HUBUNGI ADMIN WHATSAPP
+  </button>
+</div>
+
+<footer>
+  MIFA AUTO CLIP © 2026<br><br>
+  AI VIDEO CLIPPING PLATFORM
+</footer>
+
+<script>
+const fileInput = document.getElementById("videoFile");
+const preview = document.getElementById("preview");
+const status = document.getElementById("videoStatus");
+const start = document.getElementById("startClip");
+
+let selectedVideo = null;
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+
+  if (!file) return;
+
+  if (selectedVideo) {
+    URL.revokeObjectURL(selectedVideo);
+  }
+
+  selectedVideo = URL.createObjectURL(file);
+  preview.src = selectedVideo;
+  preview.style.display = "block";
+
+  status.textContent = "Video dipilih: " + file.name;
+  start.disabled = false;
+});
+
+function checkYoutube() {
+  const link = document.getElementById("youtubeLink").value;
+  const valid = /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(link);
+
+  document.getElementById("youtubeStatus").textContent =
+    valid ? "Link terdeteksi. Import video memerlukan akses yang diizinkan." :
+    "Masukkan link YouTube yang valid.";
+}
+
+start.addEventListener("click", () => {
+  document.getElementById("processStatus").textContent =
+    "Video siap. Mesin pemotong MP4 akan disambungkan pada tahap berikutnya.";
+});
+</script>
+
+</body>
+</html>
